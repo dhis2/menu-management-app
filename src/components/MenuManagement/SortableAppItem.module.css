@@ -1,0 +1,153 @@
+.isDragging {
+    opacity: 0.4;
+}
+
+/* Tiles (Top apps) and rows (All other apps). touch-action: manipulation keeps
+   swipe scrolling and double-tap; the TouchSensor's delay decides when a touch
+   becomes a drag. */
+.tile,
+.row {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: var(--colors-white);
+    cursor: grab;
+    font: inherit;
+    touch-action: manipulation;
+    user-select: none;
+}
+
+.tile {
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    gap: var(--spacers-dp8);
+    padding: var(--spacers-dp12);
+}
+
+.row {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacers-dp12);
+    padding: var(--spacers-dp8) var(--spacers-dp12);
+    text-align: left;
+}
+
+/* Hover lifts the card with a shadow (a tint would fight the grey plate), the
+   step before the drag overlay's. Only where there is a hover: on touch it
+   would stick to the last tapped card. */
+@media (hover: hover) {
+    .tile:hover,
+    .row:hover {
+        box-shadow: var(--elevations-e200);
+    }
+
+    /* The dimmed placeholder must not also lift on hover. */
+    .isDragging .tile:hover,
+    .isDragging .row:hover {
+        box-shadow: none;
+    }
+}
+
+.tile:focus-visible,
+.row:focus-visible {
+    outline: 2px solid var(--theme-focus);
+    outline-offset: 1px;
+}
+
+/* During a keyboard drag focus stays on the dimmed placeholder, so the ring
+   would be faded. The overlay copy carries it instead (.overlay.keyboard). */
+.isDragging .tile:focus-visible,
+.isDragging .row:focus-visible {
+    outline: none;
+}
+
+.tile:active,
+.row:active {
+    cursor: grabbing;
+}
+
+.icon {
+    pointer-events: none;
+}
+
+.tile .icon {
+    width: 48px;
+    height: 48px;
+}
+
+.row .icon {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+}
+
+.tile .label {
+    color: var(--colors-grey800);
+    font-size: 13px;
+    line-height: 18px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.row .label {
+    overflow: hidden;
+    color: var(--colors-grey900);
+    font-size: 14px;
+    line-height: 20px;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.handle {
+    display: flex;
+    flex: 0 0 auto;
+    color: var(--colors-grey500);
+    pointer-events: none;
+}
+
+.tile:focus-visible .handle,
+.row:focus-visible .handle {
+    color: var(--colors-grey800);
+}
+
+@media (hover: hover) {
+    .tile:hover .handle,
+    .row:hover .handle {
+        color: var(--colors-grey800);
+    }
+}
+
+/* Top-left corner, so the centred icon and label stay symmetric. */
+.tile .handle {
+    position: absolute;
+    top: var(--spacers-dp12);
+    left: var(--spacers-dp12);
+}
+
+/* Set on <body> by useEditorDnd (DRAGGING_BODY_CLASS) during a mouse or touch
+   drag. The cursor under the pointer changes constantly when an app crosses
+   groups, so one is forced everywhere. !important because the cards set their
+   own. */
+:global(body.menu-editor-pointer-dragging),
+:global(body.menu-editor-pointer-dragging *) {
+    cursor: grabbing !important;
+}
+
+.overlay {
+    pointer-events: none;
+}
+
+.overlay.tile,
+.overlay.row {
+    box-shadow: var(--elevations-e300);
+}
+
+.overlay.keyboard {
+    outline: 2px solid var(--theme-focus);
+    outline-offset: 1px;
+}

@@ -1,112 +1,12 @@
-import {
-    useDataQuery,
-    useDataMutation,
-    useConfig,
-    useAlert,
-} from '@dhis2/app-runtime'
-import { NoticeBox, CenteredContent, CircularLoader, Card } from '@dhis2/ui'
+import { CenteredContent, CircularLoader, NoticeBox } from '@dhis2/ui'
 import PropTypes from 'prop-types'
-import React, { useMemo, useState, useCallback } from 'react'
-import { DndProvider } from 'react-dnd'
-import { HTML5Backend } from 'react-dnd-html5-backend'
+import React from 'react'
+import { useApps } from '../../api/useApps.js'
+import { useTopAppsCount } from '../../api/useTopAppsCount.js'
 import i18n from '../../locales/index.js'
-import DraggableApp from './DraggableApp.jsx'
-import classes from './MenuManagement.module.css'
+import MenuEditorView from './MenuEditorView.jsx'
 
-const query = {
-    apps: {
-        resource: 'action::menu/getModules',
-    },
-}
-
-const mutation = {
-    resource: 'menu',
-    type: 'create',
-    data: ({ items }) => items,
-}
-
-const moveApp = (apps, app, target) => {
-    const appIndex = apps.indexOf(app)
-    const targetIndex = apps.indexOf(target)
-    const newApps = [...apps]
-    newApps.splice(appIndex, 1)
-    newApps.splice(targetIndex, 0, app)
-    return newApps
-}
-
-const MenuManagement = ({ apps, initialAppsOrder }) => {
-    const [appsOrder, setAppsOrder] = useState(initialAppsOrder)
-    const { show: showSuccessfulUpdateAlert } = useAlert(
-        i18n.t('Updated order of apps.'),
-        { success: true }
-    )
-    const { show: showErrorUpdatingAlert } = useAlert((message) => message, {
-        critical: true,
-    })
-    const [mutate] = useDataMutation(mutation, {
-        onComplete() {
-            showSuccessfulUpdateAlert()
-        },
-        onError(error) {
-            showErrorUpdatingAlert(error.message)
-        },
-    })
-    const handleAppDrag = useCallback(
-        (app, target) => {
-            const newAppsOrder = moveApp(appsOrder, app, target)
-            setAppsOrder(newAppsOrder)
-        },
-        [appsOrder]
-    )
-    const handleAppDrop = useCallback(() => {
-        mutate({ items: appsOrder })
-    }, [appsOrder])
-
-    return (
-        <Card>
-            <DndProvider backend={HTML5Backend}>
-                <div className={classes.apps}>
-                    {appsOrder.map((appName) => (
-                        <DraggableApp
-                            key={appName}
-                            onDrag={handleAppDrag}
-                            onDrop={handleAppDrop}
-                            app={apps[appName]}
-                        />
-                    ))}
-                </div>
-            </DndProvider>
-        </Card>
-    )
-}
-
-MenuManagement.propTypes = {
-    apps: PropTypes.object.isRequired,
-    initialAppsOrder: PropTypes.array.isRequired,
-}
-
-const joinPath = (...parts) => {
-    const realParts = parts.filter((part) => !!part)
-    return realParts.map((part) => part.replace(/^\/+|\/+$/g, '')).join('/')
-}
-
-const MenuManagementWrapper = () => {
-    const { baseUrl } = useConfig()
-    const { loading, error, data } = useDataQuery(query)
-
-    const apps = useMemo(() => {
-        const getPath = (path) =>
-            path.startsWith('http:') || path.startsWith('https:')
-                ? path
-                : joinPath(baseUrl, 'api', path)
-
-        return data?.apps.modules.map((app) => ({
-            ...app,
-            icon: getPath(app.icon),
-            defaultAction: getPath(app.defaultAction),
-        }))
-    }, [data])
-
+const getStatusView = ({ loading, error }) => {
     if (loading) {
         return (
             <CenteredContent>
@@ -114,26 +14,53 @@ const MenuManagementWrapper = () => {
             </CenteredContent>
         )
     }
-
     if (error) {
-        const msg = i18n.t('Something went wrong whilst loading your apps')
-
         return (
-            <NoticeBox error title={msg}>
+            <NoticeBox
+                error
+                title={i18n.t('Something went wrong whilst loading your apps')}
+            >
                 {error.message}
             </NoticeBox>
         )
     }
+    return null
+}
 
-    const appsByName = {}
-    apps.forEach((app) => (appsByName[app.name] = app))
+/**
+ * Waits for what the editor needs, then mounts the view, whose state is
+ * initialised from this data once.
+ *
+ * VERSION-TOGGLE: remove `grouped` when 42 is the lowest supported version.
+ * Without Top apps (v41) the size is neither read nor saved.
+ *
+ * A size that was never saved is fine (the default applies), but one that
+ * could not be read is an error: the editor is not shown, since showing the
+ * default as the saved size would overwrite the real one on Save.
+ */
+const MenuManagement = ({ titleRef, grouped }) => {
+    const apps = useApps()
+    const count = useTopAppsCount({ enabled: grouped })
 
     return (
-        <MenuManagement
-            apps={appsByName}
-            initialAppsOrder={apps.map(({ name }) => name)}
-        />
+        getStatusView({
+            loading: apps.loading || count.loading,
+            error: apps.error ?? count.error,
+        }) ?? (
+            <MenuEditorView
+                appsByName={apps.appsByName}
+                order={apps.order}
+                grouped={grouped}
+                topCount={count.count}
+                titleRef={titleRef}
+            />
+        )
     )
 }
 
-export default MenuManagementWrapper
+MenuManagement.propTypes = {
+    grouped: PropTypes.bool.isRequired,
+    titleRef: PropTypes.shape({ current: PropTypes.any }).isRequired,
+}
+
+export default MenuManagement
