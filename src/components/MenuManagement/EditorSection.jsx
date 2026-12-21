@@ -38,7 +38,6 @@ const EditorSection = ({ title, group, items, children }) => {
             <SortableContext items={items} strategy={strategy}>
                 <ol
                     ref={setNodeRef}
-                    role="list"
                     aria-labelledby={headingId}
                     className={className}
                 >

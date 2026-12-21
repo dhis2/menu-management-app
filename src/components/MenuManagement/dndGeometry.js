@@ -18,12 +18,12 @@ import { GROUP_TOP, getGroupOf, getGroups } from './menuReducer.js'
 // What the editor's drag and drop needs from the live layout: collisions,
 // keyboard targets, measuring.
 
-const ARROW_KEYS = [
+const ARROW_KEYS = new Set([
     KeyboardCode.Up,
     KeyboardCode.Down,
     KeyboardCode.Left,
     KeyboardCode.Right,
-]
+])
 
 export const findAppButton = (name) =>
     document.querySelector(`[data-app-name="${CSS.escape(name)}"]`)
@@ -46,8 +46,8 @@ const measureNextTopSlot = (topNames) => {
         last,
         count: topNames.length,
         columns: style.gridTemplateColumns.split(' ').length,
-        gapX: parseFloat(style.columnGap) || 0,
-        gapY: parseFloat(style.rowGap) || 0,
+        gapX: Number.parseFloat(style.columnGap) || 0,
+        gapY: Number.parseFloat(style.rowGap) || 0,
     })
 }
 
@@ -110,7 +110,7 @@ export const createKeyboardCoordinates =
     (event, args) => {
         const { context } = args
         const { active, droppableContainers } = context
-        if (!active || !ARROW_KEYS.includes(event.code)) {
+        if (!active || !ARROW_KEYS.has(event.code)) {
             return sortableKeyboardCoordinates(event, args)
         }
         forcedOverRef.current = null

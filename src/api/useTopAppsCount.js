@@ -26,7 +26,7 @@ const query = {
 const isNotFound = (error) =>
     error?.details?.httpStatusCode === 404 ||
     error?.details?.status === 404 ||
-    /\(404\)$/.test(error?.message ?? '')
+    (error?.message ?? '').endsWith('(404)')
 
 /**
  * Reads the user's saved size of Top apps. A missing key (404) means "not set"

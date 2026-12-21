@@ -7,9 +7,22 @@ const query = {
     },
 }
 
+// A loop, not a regex: /\/+$/ backtracks on long runs of slashes.
+const trimSlashes = (part) => {
+    let start = 0
+    let end = part.length
+    while (start < end && part[start] === '/') {
+        start++
+    }
+    while (end > start && part[end - 1] === '/') {
+        end--
+    }
+    return part.slice(start, end)
+}
+
 const joinPath = (...parts) => {
     const realParts = parts.filter((part) => !!part)
-    return realParts.map((part) => part.replace(/^\/+|\/+$/g, '')).join('/')
+    return realParts.map(trimSlashes).join('/')
 }
 
 /**
