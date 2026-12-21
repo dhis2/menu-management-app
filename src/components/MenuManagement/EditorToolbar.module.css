@@ -1,0 +1,53 @@
+.slot {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows 200ms ease-in, opacity 150ms ease-in,
+        visibility 0s linear 200ms;
+}
+
+.slot[data-open='true'] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition: grid-template-rows 200ms ease-out, opacity 200ms ease-out 50ms,
+        visibility 0s;
+}
+
+.inner {
+    min-height: 0;
+    margin: 0 calc(-1 * var(--spacers-dp8));
+    padding: 0 var(--spacers-dp8);
+    overflow: hidden;
+}
+
+/* .slot[data-open='true'] is more specific, so it needs its own selector. */
+@media (prefers-reduced-motion: reduce) {
+    .slot,
+    .slot[data-open='true'] {
+        transition: none;
+    }
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacers-dp16);
+    margin-bottom: var(--spacers-dp16);
+    padding: var(--spacers-dp8) var(--spacers-dp12);
+    border-radius: 3px;
+    background: var(--colors-grey050);
+    box-shadow: var(--elevations-e100);
+}
+
+.status {
+    color: var(--colors-grey900);
+    font-size: 14px;
+    line-height: 20px;
+}

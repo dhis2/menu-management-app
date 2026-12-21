@@ -1,6 +1,46 @@
-.apps {
+/* A flat grey plate, no shadow: the white app cards stand out by fill alone. */
+.section {
+    box-sizing: border-box;
+    margin-bottom: var(--spacers-dp8);
+    padding: var(--spacers-dp16);
+    border-radius: 3px;
+    background: var(--colors-grey200);
+}
+
+.heading {
+    margin: 0 0 var(--spacers-dp12);
+    color: var(--colors-grey900);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 24px;
+}
+
+/* Top apps: a fixed 4 columns (2 up to 480px) instead of auto-fill, matching
+   the command palette's grid in global-shell-app so the editor shows the grid
+   the palette will. */
+.grid {
+    display: grid;
+    margin: 0;
+    min-height: var(--spacers-dp96);
+    padding: 0;
+    gap: var(--spacers-dp4);
+    grid-template-columns: repeat(4, 1fr);
+    list-style: none;
+}
+
+@media (max-width: 480px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* All other apps. The min-height keeps an empty group a drop target. */
+.list {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 8px;
+    flex-direction: column;
+    margin: 0;
+    min-height: var(--spacers-dp48);
+    padding: 0;
+    gap: var(--spacers-dp4);
+    list-style: none;
 }

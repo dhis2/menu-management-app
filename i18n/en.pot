@@ -5,17 +5,57 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2025-03-23T18:54:40.288Z\n"
-"PO-Revision-Date: 2025-03-23T18:54:40.289Z\n"
+"POT-Creation-Date: 2026-12-14T15:00:55.666Z\n"
+"PO-Revision-Date: 2026-12-14T15:00:55.667Z\n"
+
+msgid "Changes here only affect your own menu."
+msgstr "Changes here only affect your own menu."
+
+msgid "Menu Management"
+msgstr "Menu Management"
+
+msgid "Drag apps to reorder them, or move them between groups."
+msgstr "Drag apps to reorder them, or move them between groups."
+
+msgid "Drag apps to reorder them."
+msgstr "Drag apps to reorder them."
+
+msgid "You have unsaved changes"
+msgstr "You have unsaved changes"
+
+msgid "Discard changes"
+msgstr "Discard changes"
+
+msgid "Saving…"
+msgstr "Saving…"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Apps menu saved"
+msgstr "Apps menu saved"
+
+msgid "Failed to save apps menu. {{- message}}"
+msgstr "Failed to save apps menu. {{- message}}"
+
+msgid "sortable app"
+msgstr "sortable app"
 
 msgid "Your apps"
 msgstr "Your apps"
 
-msgid "Drag and drop the menu items to re-order them."
-msgstr "Drag and drop the menu items to re-order them."
+msgid "Top apps"
+msgstr "Top apps"
 
-msgid "Updated order of apps."
-msgstr "Updated order of apps."
+msgid "All other apps"
+msgstr "All other apps"
+
+msgid ""
+"Press Space or Enter to pick up an app. Use the arrow keys to move it. "
+"Press Space or Enter to drop it, or Escape to cancel."
+msgstr ""
+"Press Space or Enter to pick up an app. Use the arrow keys to move it. "
+"Press Space or Enter to drop it, or Escape to cancel."
 
 msgid "Something went wrong whilst loading your apps"
 msgstr "Something went wrong whilst loading your apps"
