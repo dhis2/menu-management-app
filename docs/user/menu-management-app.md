@@ -51,6 +51,8 @@ An app that changes group goes to the edge between the groups: the last place in
 
 In v41, the app shows all your apps in one grid, **Your apps**. You drag apps to change their order, and click **Save** or **Discard changes** as described in [Change the order of your apps](#menu_management_app_reorder). There are no **Top apps** and **All other apps** groups, so you cannot change the number of Top apps. That is available from v42, where the command palette shows Top apps.
 
+![The Menu Management app in v41. Under the heading Menu Management, the Your apps group shows all app icons in one grid, starting with Dashboard, Maps, and Data Visualizer](resources/images/menu-management-app-v41.png)
+
 ## Where the new order appears { #menu_management_app_where }
 
 The order that you set decides which apps the header bar shows first.
